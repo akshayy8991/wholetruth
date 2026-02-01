@@ -1,0 +1,174 @@
+                                                                                                                                  Date: 02/09/2025
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine 💘</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", system-ui, sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ff758f, #ffb199);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 380px;
+        aspect-ratio: 1 / 1;
+        background: rgba(255,255,255,0.18);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 28px 22px;
+        text-align: center;
+        color: #fff;
+        z-index: 2;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+        line-height: 1.2;
+    }
+
+    p {
+        font-size: 1rem;
+        opacity: 0.95;
+    }
+
+    .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 14px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        font-weight: 600;
+    }
+
+    .yes {
+        background: #ff2e63;
+        color: white;
+        cursor: pointer;
+    }
+
+    .yes:active {
+        transform: scale(0.96);
+    }
+
+    .no {
+        background: #e0e0e0;
+        color: #777;
+        cursor: not-allowed;
+    }
+
+    .share {
+        margin-top: 10px;
+        background: rgba(255,255,255,0.9);
+        color: #ff2e63;
+        cursor: pointer;
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -120px;
+        width: 50px;
+        height: 70px;
+        border-radius: 50%;
+        animation: floatUp linear infinite;
+    }
+
+    .balloon::after {
+        content: "";
+        position: absolute;
+        bottom: -35px;
+        left: 50%;
+        width: 2px;
+        height: 35px;
+        background: white;
+        transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) translateX(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-120vh) translateX(30px);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div>
+        <h1>Will You Be My Valentine? 💖</h1>
+        <p>One YES = lifetime of smiles & snacks 🍫</p>
+    </div>
+
+    <div class="buttons">
+        <button class="yes" onclick="yesClicked()">YES 💕</button>
+        <button class="no" disabled>NO 🙃</button>
+        <button class="share" onclick="shareLove()">Share 💌</button>
+    </div>
+</div>
+
+<script>
+    const colors = ["#ff4d6d", "#ff85a1", "#ffd6e0", "#ffb703", "#fb8500"];
+
+    function createBalloon() {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.animationDuration = (Math.random() * 4 + 6) + "s";
+        document.body.appendChild(balloon);
+
+        setTimeout(() => balloon.remove(), 11000);
+    }
+
+    setInterval(createBalloon, 600);
+
+    function yesClicked() {
+        alert("YAYYY 💘 Screenshot this & send it to me 😍");
+    }
+
+    function shareLove() {
+        if (navigator.share) {
+            navigator.share({
+                title: "Be My Valentine 💖",
+                text: "I just got the cutest Valentine proposal 💘",
+                url: window.location.href
+            });
+        } else {
+            alert("Take a screenshot & share on Instagram 💕");
+        }
+    }
+</script>
+
+</body>
+</html>
